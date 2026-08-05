@@ -1,0 +1,61 @@
+import { intentLabel, urgencyLabel } from "@/lib/booking";
+
+export type LeadGrade = {
+  heat: "high" | "mid" | "low";
+  suggestion: string;
+  summary: string;
+  nextAction: string;
+};
+
+// 專營商圈優先，其次為高雄其他行政區
+const AREA_KEYWORDS = [
+  "高鐵特區",
+  "巨蛋",
+  "農十六",
+  "美術館",
+  "亞灣",
+  "亞洲新灣區",
+  "左營",
+  "鼓山",
+  "楠梓",
+  "三民",
+  "苓雅",
+  "前金",
+  "新興",
+  "高雄"
+];
+
+export function gradeLead(intent: string[], urgency: string | null, note: string): LeadGrade {
+  let score = 0;
+  if (intent.includes("buy")) score += 3;
+  if (intent.includes("sell")) score += 3;
+  if (intent.includes("valuation")) score += 2;
+  if (intent.includes("presale")) score += 2;
+  if (intent.includes("asset")) score += 1;
+  if (intent.includes("tax")) score += 1;
+  if (urgency === "asap") score += 2;
+  if (urgency === "soon") score += 1;
+  if (/急|盡快|這個月|現金|週轉|出售|想賣|換屋|自住|首購/.test(note)) score += 1;
+
+  const heat: LeadGrade["heat"] = score >= 4 ? "high" : score >= 2 ? "mid" : "low";
+  const area = AREA_KEYWORDS.find((keyword) => note.includes(keyword));
+  const intentText = intent.length ? intent.map(intentLabel).join("、") : "一般諮詢";
+  const urgencyText = urgencyLabel(urgency);
+
+  return {
+    heat,
+    suggestion:
+      heat === "high"
+        ? `${intentText}且時程明確，建議優先聯絡並準備行情。`
+        : heat === "mid"
+          ? `${intentText}需求已成形，先補齊預算、區域與決策時間。`
+          : `${intentText}仍在前期，先提供精簡資訊並設定追蹤日。`,
+    summary: `${area ? `${area}，` : ""}${intentText}，${urgencyText}。${note.slice(0, 90)}`,
+    nextAction:
+      heat === "high"
+        ? "24 小時內聯絡，先確認底線、時間壓力與決策者。"
+        : heat === "mid"
+          ? "預約前整理三個選項，通話時確認優先順序。"
+          : "提供一頁式資料，七天後安排一次簡短追蹤。"
+  };
+}
