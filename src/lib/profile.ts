@@ -27,6 +27,8 @@ export const PROFILE = {
     listings: "https://buy.yungyi-house.com.tw/",
     /** 永義房屋官網 */
     website: "https://www.yungyi-house.com.tw/",
+    /** 591 個人店舖 */
+    p591: "https://www.591.com.tw/broker18863",
     facebook: "",
     instagram: "",
     youtube: ""

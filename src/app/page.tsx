@@ -59,6 +59,8 @@ const JSON_LD = {
         { "@type": "Place", name: "高雄亞洲新灣區" }
       ],
       award: ["第21屆金仲獎楷模", "110年度業績700萬", "111年度業績700萬"],
+      // sameAs 讓 Google 把各平台上的「王靚瑜」辨識為同一個實體
+      sameAs: [PROFILE.social.p591, PROFILE.social.website],
       knowsLanguage: ["zh-Hant", "zh"],
       openingHoursSpecification: [
         {
@@ -87,6 +89,7 @@ const JSON_LD = {
       identifier: "(103)登字第283067號",
       email: PROFILE.email,
       knowsAbout: ["重劃區市場分析", "不動產資產配置", "房地合一稅", "土地增值稅", "實價登錄分析", "預售屋評估"],
+      sameAs: [PROFILE.social.p591],
       worksFor: { "@id": SITE_URL + "/#agent" },
       image: SITE_URL + "/profile.jpg",
       telephone: "+886-909-434-913"
@@ -418,8 +421,11 @@ export default function HomePage() {
             </ul>
 
             <div className="svcs__cta">
-              <a className="btn btn--yellow" href={PROFILE.social.listings} target="_blank" rel="noopener noreferrer">
-                瀏覽最新在售物件
+              <a className="btn btn--yellow" href={PROFILE.social.p591} target="_blank" rel="noopener noreferrer">
+                看我在 591 的物件
+              </a>
+              <a className="btn btn--ghost" href={PROFILE.social.listings} target="_blank" rel="noopener noreferrer">
+                永義房屋物件搜尋
               </a>
             </div>
           </div>
@@ -505,6 +511,7 @@ export default function HomePage() {
                 <li><span>LINE</span><a href={PROFILE.social.line} target="_blank" rel="noopener noreferrer">{PROFILE.social.lineId}</a></li>
                 <li><span>Email</span><a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></li>
                 <li><span>門市</span>永義房屋 高鐵自由加盟店｜{PROFILE.address}</li>
+                <li><span>591</span><a href={PROFILE.social.p591} target="_blank" rel="noopener noreferrer">王靚瑜的店舖</a></li>
                 <li><span>服務區</span>高雄・高鐵特區／巨蛋／農十六／美術館／亞灣</li>
                 <li><span>證照</span>{PROFILE.licence}</li>
               </ul>
@@ -541,6 +548,7 @@ export default function HomePage() {
           <div className="foot__links">
             <a href={`tel:+886${PROFILE.phoneRaw.slice(1)}`}>{PROFILE.phone}</a>
             <a href={PROFILE.social.line} target="_blank" rel="noopener noreferrer">LINE 諮詢</a>
+            <a href={PROFILE.social.p591} target="_blank" rel="noopener noreferrer">591 店舖</a>
             <Link href="/card">電子名片</Link>
           </div>
         </div>

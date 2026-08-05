@@ -24,12 +24,16 @@ export default function CardPage() {
 
   const socials = [
     { label: "LINE 諮詢", href: PROFILE.social.line as string },
+    { label: "591 店舖", href: PROFILE.social.p591 as string },
     { label: "物件搜尋", href: PROFILE.social.listings as string },
     { label: "永義官網", href: PROFILE.social.website as string },
     { label: "Facebook", href: PROFILE.social.facebook as string },
     { label: "Instagram", href: PROFILE.social.instagram as string },
     { label: "YouTube", href: PROFILE.social.youtube as string }
   ].filter((item) => item.href.length > 0);
+
+  // 4 個連結排成 2×2 比 3+1 好看
+  const socialCols = socials.length === 4 ? 2 : Math.min(socials.length, 3);
 
   return (
     <div className="site-shell">
@@ -66,7 +70,7 @@ export default function CardPage() {
             <ContactRow symbol="#" value={`證照字號：${PROFILE.licence}`} />
           </div>
           {socials.length > 0 ? (
-            <div className="social-row" style={{ gridTemplateColumns: `repeat(${Math.min(socials.length, 3)}, 1fr)` }}>
+            <div className="social-row" style={{ gridTemplateColumns: `repeat(${socialCols}, 1fr)` }}>
               {socials.map((item) => (
                 <a key={item.label} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
               ))}
