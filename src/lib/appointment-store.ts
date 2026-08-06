@@ -34,6 +34,27 @@ export class SlotConflictError extends Error {
   }
 }
 
+/**
+ * 儲存空間唯讀。
+ *
+ * Vercel、Netlify 等平台的檔案系統是唯讀的，本專案以 JSON 檔存資料，
+ * 部署上去後寫入必定失敗。在接上真正的資料庫之前，
+ * 至少要讓客戶看到「請改用 LINE 聯繫」而不是一個系統錯誤。
+ */
+export class ReadOnlyStorageError extends Error {
+  constructor() {
+    super("目前無法寫入預約資料。");
+    this.name = "ReadOnlyStorageError";
+  }
+}
+
+const READ_ONLY_CODES = new Set(["EROFS", "EACCES", "EPERM", "ENOSPC"]);
+
+function isReadOnlyError(error: unknown) {
+  const code = (error as NodeJS.ErrnoException)?.code;
+  return typeof code === "string" && READ_ONLY_CODES.has(code);
+}
+
 let writeQueue: Promise<unknown> = Promise.resolve();
 
 function withLock<T>(operation: () => Promise<T>) {
@@ -58,10 +79,15 @@ export async function readAppointments(): Promise<Appointment[]> {
 }
 
 async function writeAppointments(rows: Appointment[]) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const temporary = `${DATABASE_FILE}.${process.pid}.tmp`;
-  await fs.writeFile(temporary, `${JSON.stringify(rows, null, 2)}\n`, "utf8");
-  await fs.rename(temporary, DATABASE_FILE);
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    const temporary = `${DATABASE_FILE}.${process.pid}.tmp`;
+    await fs.writeFile(temporary, `${JSON.stringify(rows, null, 2)}\n`, "utf8");
+    await fs.rename(temporary, DATABASE_FILE);
+  } catch (error) {
+    if (isReadOnlyError(error)) throw new ReadOnlyStorageError();
+    throw error;
+  }
 }
 
 export async function bookedSlots() {

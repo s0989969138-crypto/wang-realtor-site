@@ -7,10 +7,12 @@ import {
   isValidSlot
 } from "@/lib/booking";
 import {
+  ReadOnlyStorageError,
   SlotConflictError,
   attachPreview,
   createAppointment
 } from "@/lib/appointment-store";
+import { PROFILE } from "@/lib/profile";
 import { gradeLead } from "@/lib/grading";
 import { createEmailPreview } from "@/lib/appointment-notify";
 
@@ -75,6 +77,20 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof SlotConflictError) {
       return NextResponse.json({ ok: false, error: error.message }, { status: 409 });
+    }
+    if (error instanceof ReadOnlyStorageError) {
+      // 部署環境檔案系統唯讀且尚未接資料庫：不要讓客戶看到系統錯誤，
+      // 直接給他一條走得通的路。
+      console.error("[create] 儲存空間唯讀，預約未寫入。請盡快接上資料庫。");
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            `線上預約系統維護中，請直接加 LINE（ID：${PROFILE.social.lineId}）` +
+            `或來電 ${PROFILE.phone}，我會盡快與你安排時間。`
+        },
+        { status: 503 }
+      );
     }
     console.error("[create]", error);
     return NextResponse.json({ ok: false, error: "系統忙碌，請稍後重試。" }, { status: 500 });
