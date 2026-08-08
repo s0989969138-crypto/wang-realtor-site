@@ -25,6 +25,8 @@ export type Appointment = {
   aiSummary: string;
   aiNextAction: string;
   previewFile: string | null;
+  /** 依買方／賣方分流問到的答案，鍵值皆為 booking.ts 定義的 key */
+  details: Record<string, string | string[]>;
   createdAt: string;
 };
 
@@ -75,6 +77,7 @@ type Row = {
   ai_summary: string;
   ai_next_action: string;
   preview_file: string | null;
+  details: unknown;
   created_at: Date;
 };
 
@@ -95,6 +98,10 @@ function fromRow(row: Row): Appointment {
     aiSummary: row.ai_summary,
     aiNextAction: row.ai_next_action,
     previewFile: row.preview_file,
+    details:
+      row.details && typeof row.details === "object"
+        ? (row.details as Appointment["details"])
+        : {},
     createdAt: new Date(row.created_at).toISOString()
   };
 }
@@ -196,14 +203,14 @@ export async function createAppointment(input: CreateAppointmentInput) {
       await db.query(
         `INSERT INTO appointments
            (id, name, phone, email, meet_type, intent, urgency, note, slot_iso,
-            status, ai_heat, ai_suggestion, ai_summary, ai_next_action, created_at)
-         VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
+            status, ai_heat, ai_suggestion, ai_summary, ai_next_action, details, created_at)
+         VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11,$12,$13,$14,$15::jsonb,$16)`,
         [
           appointment.id, appointment.name, appointment.phone, appointment.email,
           appointment.meetType, JSON.stringify(appointment.intent), appointment.urgency,
           appointment.note, appointment.slotIso, appointment.status, appointment.aiHeat,
           appointment.aiSuggestion, appointment.aiSummary, appointment.aiNextAction,
-          appointment.createdAt
+          JSON.stringify(appointment.details ?? {}), appointment.createdAt
         ]
       );
     } catch (error) {

@@ -65,9 +65,14 @@ export function ensureSchema(): Promise<void> {
           ai_summary     TEXT NOT NULL DEFAULT '',
           ai_next_action TEXT NOT NULL DEFAULT '',
           preview_file   TEXT,
+          details        JSONB NOT NULL DEFAULT '{}'::jsonb,
           created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
         );
       `);
+      // 舊資料表補欄位（第一次部署後才加的欄位）
+      await db.query(
+        `ALTER TABLE appointments ADD COLUMN IF NOT EXISTS details JSONB NOT NULL DEFAULT '{}'::jsonb;`
+      );
       await db.query(`
         CREATE UNIQUE INDEX IF NOT EXISTS appointments_confirmed_slot_unique
         ON appointments (slot_iso)

@@ -35,16 +35,34 @@ export async function POST(request: Request) {
     const slotIso = String(body.slotIso || "").trim();
     const intent = Array.isArray(body.intent) ? body.intent.map(String) : [];
 
-    if (!name || name.length > 80) return bad("請填寫姓名。");
+    // 只有稱呼與電話是必填。多一個必填欄位就少一批願意送出的客戶，
+    // 其餘資訊寧可之後電話裡問。
+    if (!name || name.length > 80) return bad("請留下稱呼。");
     if (!/^[0-9+() -]{8,20}$/.test(phone)) return bad("電話格式看起來不正確。");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) return bad("Email 格式看起來不正確。");
-    if (!MEET_TYPE_KEYS.includes(meetType)) return bad("請選擇見面方式。");
-    if (!intent.length || !intent.every((key: string) => INTENT_KEYS.includes(key))) return bad("請至少選擇一個需求。");
-    if (!URGENCY_KEYS.includes(urgency)) return bad("請選擇預計處理時間。");
-    if (!note || note.length > 2000) return bad("請填寫需求說明。");
+    if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160)) {
+      return bad("Email 格式看起來不正確，不需要的話可以留空。");
+    }
+    if (!MEET_TYPE_KEYS.includes(meetType)) return bad("請選擇聯絡方式。");
+    if (!intent.length || !intent.every((key: string) => INTENT_KEYS.includes(key))) {
+      return bad("請選擇你想處理的事情。");
+    }
+    if (urgency && !URGENCY_KEYS.includes(urgency)) return bad("處理時間的選項不正確。");
+    if (note.length > 2000) return bad("補充說明太長了，請精簡一些。");
     if (!isValidSlot(slotIso)) return bad("這個時段目前不能預約，請重新選擇。");
 
-    const grade = gradeLead(intent, urgency, note);
+    // details 只收字串與字串陣列，長度設上限避免被塞垃圾
+    const rawDetails = (body.details && typeof body.details === "object") ? body.details : {};
+    const details: Record<string, string | string[]> = {};
+    for (const [key, value] of Object.entries(rawDetails).slice(0, 30)) {
+      if (typeof key !== "string" || key.length > 40) continue;
+      if (typeof value === "string" && value.length <= 200) details[key] = value;
+      else if (Array.isArray(value)) {
+        const list = value.filter((v) => typeof v === "string" && v.length <= 60).slice(0, 20);
+        if (list.length) details[key] = list as string[];
+      }
+    }
+
+    const grade = gradeLead(intent, urgency, note, details);
     const appointment = await createAppointment({
       name,
       phone,
@@ -53,6 +71,7 @@ export async function POST(request: Request) {
       urgency,
       intent,
       note,
+      details,
       slotIso,
       aiHeat: grade.heat,
       aiSuggestion: grade.suggestion,
