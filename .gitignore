@@ -14,3 +14,6 @@ data/outbox/
 .DS_Store
 Thumbs.db
 npm-debug.log*
+
+# 開發用預覽檔，不進版控
+public/_card-preview.html

@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
 import {
+  BOOKING_RULES,
   INTENT_KEYS,
   MEET_TYPE_KEYS,
   URGENCY_KEYS,
   formatSlotTaipei,
-  isValidSlot
+  intentLabel,
+  isValidSlot,
+  meetTypeLabel
 } from "@/lib/booking";
+import { calendarEnabled, createEvent } from "@/lib/google-calendar";
+import { sendBookingNotification } from "@/lib/notify-email";
 import {
   ReadOnlyStorageError,
   SlotConflictError,
@@ -86,6 +91,42 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error("[preview]", error);
     }
+
+    // 通知與行事曆都是「加分項」：任何一個失敗都不能讓客戶的預約失敗。
+    // 客戶已經填完送出，資料進得了資料庫就算成功。
+    void Promise.allSettled([
+      sendBookingNotification(appointment),
+      (async () => {
+        if (!calendarEnabled) return;
+        const start = new Date(appointment.slotIso);
+        const end = new Date(start.getTime() + BOOKING_RULES.slotMinutes * 60_000);
+        const detailLines = Object.entries(appointment.details || {})
+          .filter(([, v]) => (Array.isArray(v) ? v.length : String(v).trim()))
+          .map(([k, v]) => `${k}：${Array.isArray(v) ? v.join("、") : v}`)
+          .join("\n");
+        await createEvent({
+          summary: `【預約】${appointment.name}　${appointment.phone}`,
+          location: meetTypeLabel(appointment.meetType),
+          startIso: start.toISOString(),
+          endIso: end.toISOString(),
+          description: [
+            `姓名：${appointment.name}`,
+            `電話：${appointment.phone}`,
+            appointment.email ? `Email：${appointment.email}` : "",
+            `需求：${appointment.intent.map(intentLabel).join("、")}`,
+            `方式：${meetTypeLabel(appointment.meetType)}`,
+            detailLines ? `\n${detailLines}` : "",
+            appointment.note ? `\n備註：${appointment.note}` : "",
+            `\n客戶溫度：${appointment.aiHeat}`,
+            `建議下一步：${appointment.aiNextAction}`
+          ].filter(Boolean).join("\n")
+        });
+      })()
+    ]).then((results) => {
+      results.forEach((r) => {
+        if (r.status === "rejected") console.error("[notify/calendar]", r.reason);
+      });
+    });
 
     return NextResponse.json({
       ok: true,
