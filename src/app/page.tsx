@@ -212,6 +212,11 @@ const VOICES = [
   { tag: "資產配置 · 稅務", quote: "⟨ 待填：例如「她先幫我算房地合一稅，建議延後兩個月簽約，實際少繳的稅遠超過服務費」。⟩", who: "⟨ 待填：黃先生 · 置產 ⟩", placeholder: true }
 ];
 
+/* 只渲染已填入真實內容的項目。全部仍是 placeholder 時整個區塊不會出現——
+   寧可網站少一段，也不要對訪客秀出寫給自己看的「待填」備忘。 */
+const REAL_PROOFS = PROOFS.filter((p) => !p.placeholder);
+const REAL_VOICES = VOICES.filter((v) => !v.placeholder);
+
 export default function HomePage() {
   return (
     <div className="site">
@@ -384,17 +389,20 @@ export default function HomePage() {
               </div>
             </div>
 
-            <h3 className="record__sub">成交數據</h3>
-            <p className="record__hint">數字比形容詞有說服力。以下欄位請填入實際成交紀錄。</p>
-            <div className="proof">
-              {PROOFS.map((p) => (
-                <div className={`proof__item${p.placeholder ? " is-placeholder" : ""}`} key={p.label}>
-                  <p className="proof__num">{p.value}</p>
-                  <p className="proof__label">{p.label}</p>
-                  <p className="proof__desc">{p.desc}</p>
+            {REAL_PROOFS.length > 0 ? (
+              <>
+                <h3 className="record__sub">成交數據</h3>
+                <div className="proof">
+                  {REAL_PROOFS.map((p) => (
+                    <div className="proof__item" key={p.label}>
+                      <p className="proof__num">{p.value}</p>
+                      <p className="proof__label">{p.label}</p>
+                      <p className="proof__desc">{p.desc}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            ) : null}
 
             <blockquote className="quote">
               <p>「我不會為了成交，把不適合你的物件說成好物件。<br />但只要是好物件，我會逼你在別人反應過來之前決定。」</p>
@@ -432,7 +440,7 @@ export default function HomePage() {
         </section>
 
         {/* ===== 客戶見證 ===== */}
-        {VOICES.length > 0 ? (
+        {REAL_VOICES.length > 0 ? (
           <section className="sec sec--voices" id="voices">
             <div className="wrap">
               <p className="sec__eyebrow">Testimonials</p>
@@ -441,8 +449,8 @@ export default function HomePage() {
                 我不放「服務超讚、大推」這種留言。<b>能被寫下來的見證，必須說得出我具體幫他解決了什麼問題、省下多少錢或多少時間。</b>
               </p>
               <ul className="voices">
-                {VOICES.map((v) => (
-                  <li className={`voice${v.placeholder ? " is-placeholder" : ""}`} key={v.tag}>
+                {REAL_VOICES.map((v) => (
+                  <li className="voice" key={v.tag}>
                     <p className="voice__tag">{v.tag}</p>
                     <blockquote className="voice__quote">{v.quote}</blockquote>
                     <p className="voice__who">{v.who}</p>
