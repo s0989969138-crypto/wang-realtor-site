@@ -127,7 +127,7 @@ export const URGENCIES = [
 ] as const;
 
 export const MEET_TYPES = [
-  { key: "office", label: "門市面談", description: "高雄市左營區自由四路 372 號" },
+  { key: "office", label: "門市面談", description: "高雄市左營區博愛四路 152 號 1 樓" },
   { key: "phone", label: "電話聯繫", description: "由王靚瑜主動致電" },
   { key: "video", label: "線上視訊", description: "Google Meet 或 LINE 視訊" }
 ] as const;

@@ -6,12 +6,12 @@ import { PROFILE } from "@/lib/profile";
 const SITE_URL = "https://example.com"; // ⚠ 上線前換成正式網域
 
 export const metadata: Metadata = {
-  title: "王靚瑜 靚瑜學姊｜高雄房仲推薦・高鐵特區．巨蛋．農十六．美術館．亞灣｜永義房屋",
+  title: "王靚瑜 靚瑜學姊｜高雄房仲推薦・高鐵特區．巨蛋．農十六．美術館．亞灣｜永慶不動產",
   description:
-    "高雄房仲王靚瑜（靚瑜學姊），永義房屋高鐵自由加盟店店長、房地產財務顧問，第21屆金仲獎楷模、110-111年連續兩年年度700萬。專營高鐵特區、巨蛋商圈、農十六、美術館、亞灣五大重劃區，以供需分析、持有成本試算與稅務規劃協助買賣決策——先算清楚，再談成交。",
+    "高雄房仲王靚瑜（靚瑜學姊），永慶不動產 高雄高鐵美家加盟店店長、房地產財務顧問，第21屆金仲獎楷模、110-111年連續兩年年度700萬。專營高鐵特區、巨蛋商圈、農十六、美術館、亞灣五大重劃區，以供需分析、持有成本試算與稅務規劃協助買賣決策——先算清楚，再談成交。",
   keywords: [
     "高雄房仲", "高雄房屋仲介", "高鐵特區房仲", "巨蛋商圈買房", "農十六房屋",
-    "美術館特區", "亞灣房地產", "永義房屋", "王靚瑜", "靚瑜學姊",
+    "美術館特區", "亞灣房地產", "永慶不動產", "王靚瑜", "靚瑜學姊",
     "高雄免費估價", "高雄預售屋", "高雄中古屋"
   ],
   alternates: { canonical: SITE_URL + "/" },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     locale: "zh_TW",
-    siteName: "王靚瑜｜永義房屋",
+    siteName: "王靚瑜｜永慶不動產",
     title: "王靚瑜 靚瑜學姊｜高雄房仲・高鐵特區．巨蛋．農十六．美術館．亞灣",
     description: "第21屆金仲獎楷模、連續兩年年度700萬。高雄五大重劃區專營，中古屋、預售屋、估價、資產配置與稅務諮詢。",
     url: SITE_URL + "/",
@@ -34,7 +34,7 @@ const JSON_LD = {
     {
       "@type": "RealEstateAgent",
       "@id": SITE_URL + "/#agent",
-      name: "王靚瑜｜靚瑜學姊 - 永義房屋 高鐵自由加盟店",
+      name: "王靚瑜｜靚瑜學姊 - 永慶不動產 高雄高鐵美家加盟店",
       alternateName: "靚瑜學姊0319",
       email: PROFILE.email,
       image: SITE_URL + "/profile.jpg",
@@ -42,11 +42,11 @@ const JSON_LD = {
       telephone: "+886-909-434-913",
       priceRange: "$$",
       description:
-        "永義房屋高鐵自由加盟店店長、房地產財務顧問。專營高雄高鐵特區、巨蛋商圈、農十六、美術館特區、亞灣五大重劃區，以供需分析、持有成本試算與稅務規劃為核心，提供中古屋與預售屋買賣、免費估價、資產配置及稅務諮詢。證照字號 (103)登字第283067號。",
+        "永慶不動產 高雄高鐵美家加盟店店長、房地產財務顧問。專營高雄高鐵特區、巨蛋商圈、農十六、美術館特區、亞灣五大重劃區，以供需分析、持有成本試算與稅務規劃為核心，提供中古屋與預售屋買賣、免費估價、資產配置及稅務諮詢。證照字號 (103)登字第283067號。",
       slogan: "先算清楚，再談成交",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "左營區自由四路 372 號",
+        streetAddress: "左營區博愛四路 152 號 1 樓",
         addressLocality: "高雄市",
         addressRegion: "高雄市",
         addressCountry: "TW"
@@ -85,7 +85,7 @@ const JSON_LD = {
       "@id": SITE_URL + "/#person",
       name: "王靚瑜",
       alternateName: "靚瑜學姊",
-      jobTitle: ["永義房屋高鐵自由加盟店 店長", "房地產財務顧問"],
+      jobTitle: ["永慶不動產 高雄高鐵美家加盟店 店長", "房地產財務顧問"],
       identifier: "(103)登字第283067號",
       email: PROFILE.email,
       knowsAbout: ["重劃區市場分析", "不動產資產配置", "房地合一稅", "土地增值稅", "實價登錄分析", "預售屋評估"],
@@ -231,7 +231,7 @@ export default function HomePage() {
       <header className="nav" id="nav">
         <div className="wrap nav__inner">
           <a className="nav__brand" href="#top">
-            <span className="nav__mark">永義房屋</span>
+            <span className="nav__mark">永慶不動產</span>
             <span className="nav__name">王靚瑜</span>
           </a>
           <nav className="nav__links" aria-label="主選單">
@@ -254,7 +254,7 @@ export default function HomePage() {
               <figure className="hero__photo">
                 <img
                   src="/profile.jpg"
-                  alt="高雄房仲王靚瑜（靚瑜學姊）形象照，永義房屋高鐵自由加盟店店長"
+                  alt="高雄房仲王靚瑜（靚瑜學姊）形象照，永慶不動產 高雄高鐵美家加盟店店長"
                   width={1000}
                   height={1250}
                   fetchPriority="high"
@@ -267,7 +267,7 @@ export default function HomePage() {
             </div>
 
             <div className="hero__copy">
-              <p className="hero__eyebrow">永義房屋 高鐵自由加盟店 店長｜房地產財務顧問</p>
+              <p className="hero__eyebrow">永慶不動產 高雄高鐵美家加盟店 店長｜房地產財務顧問</p>
               <h1 className="hero__title">王靚瑜<span className="hero__alias">靚瑜學姊</span></h1>
               <p className="hero__lede">
                 買房是多數人一生最大的一筆槓桿操作，不該用「喜不喜歡」來決定。<br />
@@ -433,7 +433,7 @@ export default function HomePage() {
                 看我在 591 的物件
               </a>
               <a className="btn btn--ghost" href={PROFILE.social.listings} target="_blank" rel="noopener noreferrer">
-                永義房屋物件搜尋
+                本店物件搜尋
               </a>
             </div>
           </div>
@@ -518,9 +518,10 @@ export default function HomePage() {
                 <li><span>電話</span><a href={`tel:+886${PROFILE.phoneRaw.slice(1)}`}>{PROFILE.phone}</a></li>
                 <li><span>LINE</span><a href={PROFILE.social.line} target="_blank" rel="noopener noreferrer">{PROFILE.social.lineId}</a></li>
                 <li><span>Email</span><a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></li>
-                <li><span>門市</span>永義房屋 高鐵自由加盟店｜{PROFILE.address}</li>
+                <li><span>門市</span>永慶不動產 高雄高鐵美家加盟店｜{PROFILE.address}</li>
                 <li><span>591</span><a href={PROFILE.social.p591} target="_blank" rel="noopener noreferrer">王靚瑜的店舖</a></li>
                 <li><span>服務區</span>高雄・高鐵特區／巨蛋／農十六／美術館／亞灣</li>
+                <li><span>經紀業</span>{PROFILE.company}</li>
                 <li><span>證照</span>{PROFILE.licence}</li>
               </ul>
             </div>
@@ -548,10 +549,10 @@ export default function HomePage() {
         <div className="wrap foot__inner">
           <div>
             <p className="foot__name">
-              王靚瑜｜靚瑜學姊 <span>永義房屋 高鐵自由加盟店 店長・房地產財務顧問</span>
+              王靚瑜｜靚瑜學姊 <span>永慶不動產 高雄高鐵美家加盟店 店長・房地產財務顧問</span>
             </p>
             <p className="foot__meta">{PROFILE.address}｜高鐵特區・巨蛋商圈・農十六・美術館特區・亞灣</p>
-            <p className="foot__lic">證照字號：<b>{PROFILE.licence}</b></p>
+            <p className="foot__lic">經紀業：{PROFILE.company}｜證照字號：<b>{PROFILE.licence}</b></p>
           </div>
           <div className="foot__links">
             <a href={`tel:+886${PROFILE.phoneRaw.slice(1)}`}>{PROFILE.phone}</a>

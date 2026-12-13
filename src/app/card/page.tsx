@@ -25,8 +25,7 @@ export default function CardPage() {
   const socials = [
     { label: "LINE 諮詢", href: PROFILE.social.line as string },
     { label: "591 店舖", href: PROFILE.social.p591 as string },
-    { label: "物件搜尋", href: PROFILE.social.listings as string },
-    { label: "永義官網", href: PROFILE.social.website as string },
+    { label: "門市物件", href: PROFILE.social.listings as string },
     { label: "Facebook", href: PROFILE.social.facebook as string },
     { label: "Instagram", href: PROFILE.social.instagram as string },
     { label: "YouTube", href: PROFILE.social.youtube as string }
@@ -40,7 +39,7 @@ export default function CardPage() {
       <Topbar />
       <main className="card-page">
         <article className="business-card">
-          <div className="card-cover">永義房屋 · 靚瑜學姊</div>
+          <div className="card-cover">永慶不動產</div>
           <div className="portrait-wrap">
             <Image
               className="portrait"
@@ -67,6 +66,7 @@ export default function CardPage() {
             <ContactRow symbol="H" value={PROFILE.serviceHours} />
             {email ? <ContactRow symbol="@" value={email} href={`mailto:${email}`} /> : null}
             {address ? <ContactRow symbol="P" value={address} /> : null}
+            <ContactRow symbol="B" value={`經紀業：${PROFILE.company}`} />
             <ContactRow symbol="#" value={`證照字號：${PROFILE.licence}`} />
           </div>
           {socials.length > 0 ? (
