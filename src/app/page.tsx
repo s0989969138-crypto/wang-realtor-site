@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
+import { ARTICLES } from "@/lib/articles";
 import { PROFILE } from "@/lib/profile";
-
-const SITE_URL = "https://example.com"; // ⚠ 上線前換成正式網域
+import { SITE_URL } from "@/lib/site";
+import ArticleList from "./articles/ArticleList";
 
 export const metadata: Metadata = {
   title: "王靚瑜 靚瑜學姊｜高雄房仲推薦・高鐵特區．巨蛋．農十六．美術館．亞灣｜永慶不動產",
@@ -239,7 +240,8 @@ export default function HomePage() {
             <a href="#areas">服務區域</a>
             <a href="#record">戰績</a>
             <a href="#services">服務項目</a>
-            <a href="#voices">客戶見證</a>
+            {REAL_VOICES.length > 0 ? <a href="#voices">客戶見證</a> : null}
+            <a href="#posts">高鐵專欄</a>
             <a href="#faq">常見問題</a>
             <Link href="/card/booking" className="nav__cta">線上預約</Link>
           </nav>
@@ -463,6 +465,16 @@ export default function HomePage() {
             </div>
           </section>
         ) : null}
+
+        {/* ===== 高鐵特區專欄（只放最新三篇） ===== */}
+        <section className="sec sec--posts" id="posts">
+          <div className="wrap">
+            <h2 className="sec__title">高鐵特區專欄</h2>
+            <p className="sec__lede">左營高鐵附近在蓋什麼、買房要注意什麼，一篇回答一個問題。</p>
+            <ArticleList items={ARTICLES.slice(0, 3)} />
+            <Link className="posts__all" href="/articles">看全部文章 →</Link>
+          </div>
+        </section>
 
         {/* ===== 常見問題（內容須與 JSON_LD 的 FAQPage 一致） ===== */}
         <section className="sec sec--faq" id="faq">

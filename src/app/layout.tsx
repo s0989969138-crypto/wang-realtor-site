@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // 注意：這裡不能設全站 noindex。首頁是對外形象網站，需要被搜尋引擎收錄；
 // 不希望被收錄的頁面（後台）各自在該頁 metadata 設定 robots。
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"), // ⚠ 上線前換成正式網域
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "王靚瑜 靚瑜學姊｜高雄房仲・永慶不動產",
     template: "%s｜王靚瑜．靚瑜學姊"

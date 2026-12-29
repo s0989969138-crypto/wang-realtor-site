@@ -716,3 +716,35 @@ body:has(.site) { margin: 0; }
   .site .faq__item { break-inside: avoid; }
   .site .faq__a { display: block !important; }
 }
+
+/* =========================================================
+   高鐵特區專欄
+   ========================================================= */
+.site .sec--posts { background: #fff; border-block: 1px solid var(--line); }
+.site .posts { display: grid; gap: 16px; }
+.site .post {
+  display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--r);
+  padding: 24px; transition: border-color .2s, box-shadow .2s;
+}
+.site .post:hover { border-color: var(--yongyi-green); box-shadow: var(--shadow); }
+.site .post time { font-size: 13.5px; color: var(--ink-2); }
+.site .post h3 { font-size: 21px; margin: 4px 0 8px; }
+.site .post p { color: var(--ink-2); max-width: 62ch; }
+.site .post__go { display: inline-block; margin-top: 12px; font-weight: 800; color: var(--green-text); }
+.site .posts__all { display: inline-block; margin-top: 22px; font-weight: 800; color: var(--green-text); }
+
+.site .article { max-width: 760px; }
+.site .article--body { padding-block: clamp(32px, 6vw, 64px); font-size: 17px; }
+.site .article__back { font-size: 14.5px; font-weight: 700; color: var(--green-text); }
+.site .article--body h1 { font-size: clamp(27px, 4.6vw, 38px); margin: 14px 0 12px; }
+.site .article__meta { font-size: 14px; color: var(--ink-2); padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.site .article--body h2 { font-size: clamp(20px, 2.8vw, 24px); margin: 36px 0 10px; }
+.site .article--body p + p { margin-top: 10px; }
+.site .article--body section ul { list-style: disc; padding-left: 1.4em; margin: 10px 0; }
+.site .article--body section ol { list-style: decimal; padding-left: 1.4em; margin: 10px 0; }
+.site .article--body li { margin: 6px 0; }
+.site .article__note { background: rgba(249,190,0,.13); border-radius: 12px; padding: 18px 20px; margin: 36px 0 24px; }
+.site .article__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 40px; }
+.site .article__sources { border-top: 1px solid var(--line); padding-top: 22px; font-size: 14.5px; color: var(--ink-2); }
+.site .article__sources h2 { font-size: 16px; margin: 0 0 8px; color: var(--ink); }
+.site .article__sources a { text-decoration: underline; text-underline-offset: 3px; }
