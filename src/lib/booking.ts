@@ -13,7 +13,9 @@ export const INTENTS = [
   { key: "valuation", label: "免費估價", hint: "實價登錄比對與可售價區間" },
   { key: "presale", label: "預售屋諮詢", hint: "建商查核、公設比、付款期程" },
   { key: "asset", label: "資產配置", hint: "續抱、換屋還是變現" },
-  { key: "tax", label: "稅務諮詢", hint: "房地合一、土增稅、重購退稅" }
+  { key: "tax", label: "稅務諮詢", hint: "房地合一、土增稅、重購退稅" },
+  // 表單第一步 TRACKS 的每個 key 都必須列在這裡，否則 API 會拒收
+  { key: "ask", label: "還在了解，想先問問", hint: "先聊聊，不急著決定" }
 ] as const;
 
 /* =========================================================
